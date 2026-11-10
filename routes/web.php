@@ -1,11 +1,36 @@
 <?php
 
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CoordinadorController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\VoluntarioController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
+Route::get('/', function () {
+    return view('welcome');
+})->name('home');
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
+
+Route::middleware(['auth', 'role:voluntario'])->prefix('voluntario')->group(function () {
+    Route::get('/convocatorias', [VoluntarioController::class, 'convocatorias'])->name('convocatorias');
+    Route::get('/perfil', [VoluntarioController::class, 'perfil'])->name('perfil');
+    Route::post('/perfil', [VoluntarioController::class, 'guardarPerfil'])->name('perfil.guardar');
+    Route::get('/constancias', [VoluntarioController::class, 'constancias'])->name('constancias');
+});
+
+Route::middleware(['auth', 'role:coordinador'])->prefix('coordinador')->group(function () {
+    Route::get('/convocatoria', [CoordinadorController::class, 'convocatoria'])->name('convocatoria');
+    Route::post('/convocatoria', [CoordinadorController::class, 'guardarConvocatoria'])->name('convocatoria.guardar');
+    Route::get('/postulaciones', [CoordinadorController::class, 'postulaciones'])->name('postulaciones');
+    Route::get('/asistencia', [CoordinadorController::class, 'asistencia'])->name('asistencia');
+});
+
+Route::middleware(['auth', 'role:administrador'])->prefix('admin')->group(function () {
+    Route::get('/usuarios', [AdminController::class, 'usuarios'])->name('usuarios');
+    Route::get('/reportes', [AdminController::class, 'reportes'])->name('reportes');
 });
 
 require __DIR__.'/settings.php';

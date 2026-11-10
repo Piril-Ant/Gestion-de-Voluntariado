@@ -60,6 +60,14 @@ textarea:focus[data-flux-control],
 select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
 }
+/* Paleta de colores */
+@theme {
+    --color-primario: #1E3A8A;
+    --color-secundario: #15803D;
+    --color-acento: #F59E0B;
+    --color-fondo: #F3F4F6;
+    --color-texto: #1F2937;
+}
 
 /* \[:where(&)\]:size-4 {
     @apply size-4;
