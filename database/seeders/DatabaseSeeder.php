@@ -19,9 +19,9 @@ class DatabaseSeeder extends Seeder
         foreach ($usuarios as $u) {
             $user = User::firstOrNew(['email' => $u['email']]);
             $user->forceFill([
-                'name'              => $u['name'],
-                'rol'               => $u['rol'],
-                'password'          => Hash::make('password'),
+                'name' => $u['name'],
+                'rol' => $u['rol'],
+                'password' => Hash::make('password'),
                 'email_verified_at' => now(),
             ])->save();
         }

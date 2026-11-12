@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\View\View;
+
 class AdminController extends Controller
 {
-    public function usuarios()
+    public function usuarios(): View
     {
         $usuarios = [
             ['nombre' => 'Juan Perez', 'correo' => 'juan@correo.com', 'rol' => 'Voluntario'],
@@ -15,7 +17,7 @@ class AdminController extends Controller
         return view('admin.usuarios', compact('usuarios'));
     }
 
-    public function reportes()
+    public function reportes(): View
     {
         $reportes = [
             ['indicador' => 'Voluntarios registrados', 'valor' => 85],
