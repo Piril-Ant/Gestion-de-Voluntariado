@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Convocatoria;
+use App\Models\PerfilVoluntario;
+use App\Models\Postulacion;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -10,29 +13,40 @@ class VoluntarioController extends Controller
 {
     public function convocatorias(): View
     {
-        $convocatorias = [
-            ['actividad' => 'Limpieza de Parque', 'ong' => 'Huanuco Verde', 'fecha' => '15/11/2026', 'ubicacion' => 'Huanuco'],
-            ['actividad' => 'Campana Medica', 'ong' => 'Manos Unidas', 'fecha' => '22/11/2026', 'ubicacion' => 'Tingo Maria'],
-            ['actividad' => 'Apoyo Escolar', 'ong' => 'Educa Peru', 'fecha' => '29/11/2026', 'ubicacion' => 'Amarilis'],
-        ];
+        return view('voluntario.convocatorias', [
+            'convocatorias' => Convocatoria::listado(),
+            'postuladas' => Postulacion::idsConvocatoriasDe((int) auth()->id()),
+        ]);
+    }
 
-        return view('voluntario.convocatorias', compact('convocatorias'));
+    public function postular(Convocatoria $convocatoria): RedirectResponse
+    {
+        $nueva = Postulacion::registrar((int) auth()->id(), $convocatoria->id);
+
+        return back()->with(
+            'status',
+            $nueva ? 'Postulacion registrada correctamente.' : 'Ya estabas postulado a esta convocatoria.'
+        );
     }
 
     public function perfil(): View
     {
-        return view('voluntario.perfil');
+        return view('voluntario.perfil', [
+            'perfil' => PerfilVoluntario::deUsuario((int) auth()->id()),
+        ]);
     }
 
     public function guardarPerfil(Request $request): RedirectResponse
     {
-        $request->validate([
+        $datos = $request->validate([
             'habilidades' => ['required', 'string', 'max:255'],
             'intereses' => ['required', 'string', 'max:255'],
             'experiencia' => ['required', 'string', 'max:500'],
         ]);
 
-        return back()->with('status', 'Formulario valido (todavia no se guarda en la base de datos).');
+        PerfilVoluntario::guardarPara((int) auth()->id(), $datos);
+
+        return back()->with('status', 'Perfil guardado correctamente.');
     }
 
     public function constancias(): View

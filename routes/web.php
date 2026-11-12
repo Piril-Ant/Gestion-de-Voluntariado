@@ -16,6 +16,7 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
 
 Route::middleware(['auth', 'role:voluntario'])->prefix('voluntario')->group(function () {
     Route::get('/convocatorias', [VoluntarioController::class, 'convocatorias'])->name('convocatorias');
+    Route::post('/convocatorias/{convocatoria}/postular', [VoluntarioController::class, 'postular'])->name('postular');
     Route::get('/perfil', [VoluntarioController::class, 'perfil'])->name('perfil');
     Route::post('/perfil', [VoluntarioController::class, 'guardarPerfil'])->name('perfil.guardar');
     Route::get('/constancias', [VoluntarioController::class, 'constancias'])->name('constancias');
