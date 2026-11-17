@@ -26,5 +26,6 @@ class DatabaseSeeder extends Seeder
             ])->save();
         }
         $this->call(ConvocatoriaSeeder::class);
+        $this->call(PostulacionSeeder::class);
     }
 }
