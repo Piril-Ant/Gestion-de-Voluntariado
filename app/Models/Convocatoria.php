@@ -22,9 +22,19 @@ class Convocatoria extends Model
         return $this->hasMany(Postulacion::class);
     }
 
-    /** @return Collection<int, Convocatoria> */
+    /**
+     * @return Collection<int, Convocatoria>
+     */
     public static function listado(): Collection
     {
         return static::orderBy('fecha')->get();
+    }
+
+    /**
+     * @param  array<string, mixed>  $datos  Datos ya validados
+     */
+    public static function crear(array $datos): self
+    {
+        return static::create($datos);
     }
 }
