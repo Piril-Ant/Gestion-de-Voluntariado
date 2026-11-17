@@ -6,21 +6,23 @@
             <table class="w-full text-left">
                 <thead class="bg-primario text-white">
                     <tr>
+                        <th class="p-3">Codigo</th>
                         <th class="p-3">Actividad</th>
-                        <th class="p-3">Fecha</th>
+                        <th class="p-3">Emitida</th>
                         <th class="p-3">Horas</th>
-                        <th class="p-3">Descargar</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($constancias as $c)
+                    @forelse ($constancias as $c)
                         <tr class="border-b">
-                            <td class="p-3">{{ $c['actividad'] }}</td>
-                            <td class="p-3">{{ $c['fecha'] }}</td>
-                            <td class="p-3">{{ $c['horas'] }}</td>
-                            <td class="p-3"><button type="button" class="bg-acento text-texto px-4 py-2 rounded hover:opacity-90">PDF</button></td>
+                            <td class="p-3 font-semibold">{{ $c->codigo }}</td>
+                            <td class="p-3">{{ $c->postulacion->convocatoria->actividad }}</td>
+                            <td class="p-3">{{ $c->emitida_en->format('d/m/Y') }}</td>
+                            <td class="p-3">{{ $c->horas }}</td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr><td colspan="4" class="p-3 text-center">Todavia no tienes constancias. Se emiten cuando el coordinador registra tu asistencia.</td></tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Constancia;
 use App\Models\Convocatoria;
 use App\Models\PerfilVoluntario;
 use App\Models\Postulacion;
@@ -29,6 +30,13 @@ class VoluntarioController extends Controller
         );
     }
 
+    public function postulaciones(): View
+    {
+        return view('voluntario.postulaciones', [
+            'postulaciones' => Postulacion::delUsuario((int) auth()->id()),
+        ]);
+    }
+
     public function perfil(): View
     {
         return view('voluntario.perfil', [
@@ -51,11 +59,8 @@ class VoluntarioController extends Controller
 
     public function constancias(): View
     {
-        $constancias = [
-            ['actividad' => 'Limpieza de Parque', 'fecha' => '15/07/2026', 'horas' => 4],
-            ['actividad' => 'Reforestacion', 'fecha' => '02/08/2026', 'horas' => 6],
-        ];
-
-        return view('voluntario.constancias', compact('constancias'));
+        return view('voluntario.constancias', [
+            'constancias' => Constancia::delUsuario((int) auth()->id()),
+        ]);
     }
 }

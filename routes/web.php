@@ -17,6 +17,7 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
 Route::middleware(['auth', 'role:voluntario'])->prefix('voluntario')->group(function () {
     Route::get('/convocatorias', [VoluntarioController::class, 'convocatorias'])->name('convocatorias');
     Route::post('/convocatorias/{convocatoria}/postular', [VoluntarioController::class, 'postular'])->name('postular');
+    Route::get('/postulaciones', [VoluntarioController::class, 'postulaciones'])->name('mis-postulaciones');
     Route::get('/perfil', [VoluntarioController::class, 'perfil'])->name('perfil');
     Route::post('/perfil', [VoluntarioController::class, 'guardarPerfil'])->name('perfil.guardar');
     Route::get('/constancias', [VoluntarioController::class, 'constancias'])->name('constancias');
@@ -26,7 +27,9 @@ Route::middleware(['auth', 'role:coordinador'])->prefix('coordinador')->group(fu
     Route::get('/convocatoria', [CoordinadorController::class, 'convocatoria'])->name('convocatoria');
     Route::post('/convocatoria', [CoordinadorController::class, 'guardarConvocatoria'])->name('convocatoria.guardar');
     Route::get('/postulaciones', [CoordinadorController::class, 'postulaciones'])->name('postulaciones');
+    Route::patch('/postulaciones/{postulacion}', [CoordinadorController::class, 'cambiarEstado'])->name('postulaciones.estado');
     Route::get('/asistencia', [CoordinadorController::class, 'asistencia'])->name('asistencia');
+    Route::post('/asistencia/{postulacion}', [CoordinadorController::class, 'guardarAsistencia'])->name('asistencia.guardar');
 });
 
 Route::middleware(['auth', 'role:administrador'])->prefix('admin')->group(function () {

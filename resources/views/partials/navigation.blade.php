@@ -4,6 +4,7 @@
             ['convocatorias', 'Convocatorias'],
             ['perfil', 'Mi perfil'],
             ['constancias', 'Constancias'],
+            ['mis-postulaciones', 'Mis postulaciones'],
         ],
         'coordinador' => [
             ['convocatoria', 'Crear convocatoria'],
