@@ -34,6 +34,7 @@ Route::middleware(['auth', 'role:coordinador'])->prefix('coordinador')->group(fu
 
 Route::middleware(['auth', 'role:administrador'])->prefix('admin')->group(function () {
     Route::get('/usuarios', [AdminController::class, 'usuarios'])->name('usuarios');
+    Route::patch('/usuarios/{user}/rol', [AdminController::class, 'cambiarRol'])->name('usuarios.rol');
     Route::get('/reportes', [AdminController::class, 'reportes'])->name('reportes');
 });
 
