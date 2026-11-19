@@ -11,10 +11,10 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($reportes as $r)
+                    @foreach ($reportes as $indicador => $valor)
                         <tr class="border-b">
-                            <td class="p-3">{{ $r['indicador'] }}</td>
-                            <td class="p-3 font-bold">{{ $r['valor'] }}</td>
+                            <td class="p-3">{{ $indicador }}</td>
+                            <td class="p-3 font-bold">{{ $valor }}</td>
                         </tr>
                     @endforeach
                 </tbody>
