@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ConstanciaController;
 use App\Http\Controllers\CoordinadorController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\VoluntarioController;
@@ -21,15 +22,21 @@ Route::middleware(['auth', 'role:voluntario'])->prefix('voluntario')->group(func
     Route::get('/perfil', [VoluntarioController::class, 'perfil'])->name('perfil');
     Route::post('/perfil', [VoluntarioController::class, 'guardarPerfil'])->name('perfil.guardar');
     Route::get('/constancias', [VoluntarioController::class, 'constancias'])->name('constancias');
+    Route::get('/constancias/{constancia}/pdf', [ConstanciaController::class, 'pdf'])->name('constancias.pdf');
 });
 
 Route::middleware(['auth', 'role:coordinador'])->prefix('coordinador')->group(function () {
     Route::get('/convocatoria', [CoordinadorController::class, 'convocatoria'])->name('convocatoria');
     Route::post('/convocatoria', [CoordinadorController::class, 'guardarConvocatoria'])->name('convocatoria.guardar');
+    Route::get('/convocatoria/{convocatoria}/editar', [CoordinadorController::class, 'editarConvocatoria'])->name('convocatoria.editar');
+    Route::put('/convocatoria/{convocatoria}', [CoordinadorController::class, 'actualizarConvocatoria'])->name('convocatoria.actualizar');
+    Route::delete('/convocatoria/{convocatoria}', [CoordinadorController::class, 'eliminarConvocatoria'])->name('convocatoria.eliminar');
     Route::get('/postulaciones', [CoordinadorController::class, 'postulaciones'])->name('postulaciones');
     Route::patch('/postulaciones/{postulacion}', [CoordinadorController::class, 'cambiarEstado'])->name('postulaciones.estado');
     Route::get('/asistencia', [CoordinadorController::class, 'asistencia'])->name('asistencia');
     Route::post('/asistencia/{postulacion}', [CoordinadorController::class, 'guardarAsistencia'])->name('asistencia.guardar');
+    Route::get('/ong', [CoordinadorController::class, 'ong'])->name('ong');
+    Route::post('/ong', [CoordinadorController::class, 'guardarOng'])->name('ong.guardar');
 });
 
 Route::middleware(['auth', 'role:administrador'])->prefix('admin')->group(function () {

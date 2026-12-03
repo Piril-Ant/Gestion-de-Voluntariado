@@ -7,9 +7,10 @@
             ['mis-postulaciones', 'Mis postulaciones'],
         ],
         'coordinador' => [
-            ['convocatoria', 'Crear convocatoria'],
+            ['convocatoria', 'Convocatorias'],
             ['postulaciones', 'Postulaciones'],
             ['asistencia', 'Asistencia'],
+            ['ong', 'Mi ONG'],
         ],
         'administrador' => [
             ['usuarios', 'Usuarios'],
