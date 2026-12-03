@@ -27,5 +27,6 @@ class DatabaseSeeder extends Seeder
         }
         $this->call(ConvocatoriaSeeder::class);
         $this->call(PostulacionSeeder::class);
+        $this->call(PerfilOngSeeder::class);
     }
 }
