@@ -19,6 +19,9 @@
                             <td class="p-3">{{ $c->postulacion->convocatoria->actividad }}</td>
                             <td class="p-3">{{ $c->emitida_en->format('d/m/Y') }}</td>
                             <td class="p-3">{{ $c->horas }}</td>
+                            <td class="p-3">
+                                <a href="{{ route('constancias.pdf', $c) }}" class="bg-secundario text-white px-3 py-1 rounded hover:opacity-90">Descargar PDF</a>
+                            </td>
                         </tr>
                     @empty
                         <tr><td colspan="4" class="p-3 text-center">Todavia no tienes constancias. Se emiten cuando el coordinador registra tu asistencia.</td></tr>
