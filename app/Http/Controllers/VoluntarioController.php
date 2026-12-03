@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\FiltroConvocatorias;
 use App\Models\Constancia;
 use App\Models\Convocatoria;
 use App\Models\PerfilVoluntario;
@@ -12,10 +13,10 @@ use Illuminate\View\View;
 
 class VoluntarioController extends Controller
 {
-    public function convocatorias(): View
+    public function convocatorias(FiltroConvocatorias $request): View
     {
         return view('voluntario.convocatorias', [
-            'convocatorias' => Convocatoria::listado(),
+            'convocatorias' => Convocatoria::buscar($request->filtros()),
             'postuladas' => Postulacion::idsConvocatoriasDe((int) auth()->id()),
         ]);
     }

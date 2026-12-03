@@ -31,10 +31,56 @@ class Convocatoria extends Model
     }
 
     /**
+     * Busca convocatorias por texto, ONG y fecha minima.
+     *
+     * @param  array<string, string>  $filtros  Claves: buscar, ong, desde
+     * @return Collection<int, Convocatoria>
+     */
+    public static function buscar(array $filtros): Collection
+    {
+        $consulta = self::query();
+
+        if (! empty($filtros['buscar'])) {
+            $consulta->whereAny(['actividad', 'ong', 'ubicacion'], 'like', '%'.$filtros['buscar'].'%');
+        }
+
+        if (! empty($filtros['ong'])) {
+            $consulta->where('ong', $filtros['ong']);
+        }
+
+        if (! empty($filtros['desde'])) {
+            $consulta->whereDate('fecha', '>=', $filtros['desde']);
+        }
+
+        return $consulta->orderBy('fecha')->get();
+    }
+
+    /**
+     * @return array<int|string, mixed>
+     */
+    public static function ongs(): array
+    {
+        return static::query()->distinct()->orderBy('ong')->pluck('ong')->all();
+    }
+
+    /**
      * @param  array<string, mixed>  $datos  Datos ya validados
      */
     public static function crear(array $datos): self
     {
         return static::create($datos);
+    }
+
+    /**
+     * @param  array<string, mixed>  $datos  Datos ya validados
+     */
+    public function actualizarDatos(array $datos): void
+    {
+        $this->update($datos);
+    }
+
+    public function tieneAprobadas(): bool
+    {
+        return $this->postulaciones()->where('estado', 'aprobada')->exists();
     }
 }

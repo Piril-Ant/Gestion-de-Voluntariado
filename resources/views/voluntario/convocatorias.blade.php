@@ -1,7 +1,10 @@
 <x-portal-layout>
     <x-slot name="header"><h2 class="font-semibold text-2xl">Convocatorias disponibles</h2></x-slot>
+    
+    <x-filtros-convocatorias :accion="route('convocatorias')" />
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
         <x-alerta />
 
         <div class="bg-white rounded-xl shadow p-6 overflow-x-auto">
