@@ -45,6 +45,18 @@ CREATE TABLE perfil_voluntarios (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+CREATE TABLE perfil_ongs (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT UNSIGNED NOT NULL UNIQUE,
+    nombre VARCHAR(255) NOT NULL,
+    descripcion TEXT NOT NULL,
+    contacto VARCHAR(255) NOT NULL,
+    sitio_web VARCHAR(255) NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 CREATE TABLE asistencias (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     postulacion_id BIGINT UNSIGNED NOT NULL UNIQUE,
@@ -77,3 +89,7 @@ INSERT INTO convocatorias (actividad, ong, fecha, ubicacion, cupos, created_at, 
 ('Apoyo Escolar', 'Educa Peru', '2026-11-29', 'Amarilis', 20, NOW(), NOW()),
 ('Reforestacion', 'Huanuco Verde', '2026-12-06', 'Pillco Marca', 40, NOW(), NOW()),
 ('Entrega de Abrigo', 'Corazones Solidarios', '2026-12-13', 'Cayhuayna', 25, NOW(), NOW());
+
+INSERT INTO perfil_ongs (user_id, nombre, descripcion, contacto, sitio_web, created_at, updated_at)
+SELECT id, 'Huanuco Verde', 'ONG dedicada al cuidado del ambiente y la reforestacion en la region.', 'contacto@huanucoverde.test', 'https://huanucoverde.test', NOW(), NOW()
+FROM users WHERE email = 'coordinador@voluntariado.test';
