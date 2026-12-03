@@ -10,6 +10,7 @@ use Illuminate\View\View;
 
 class AdminController extends Controller
 {
+    /** Lista los usuarios del sistema. */
     public function usuarios(): View
     {
         return view('admin.usuarios', [
@@ -17,6 +18,7 @@ class AdminController extends Controller
         ]);
     }
 
+    /** Cambia el rol de un usuario (no se permite cambiar el propio). */
     public function cambiarRol(Request $request, User $user): RedirectResponse
     {
         $datos = $request->validate([
@@ -32,6 +34,7 @@ class AdminController extends Controller
         return back()->with('status', 'Rol actualizado correctamente.');
     }
 
+    /** Muestra los indicadores generales del sistema. */
     public function reportes(): View
     {
         return view('admin.reportes', [
